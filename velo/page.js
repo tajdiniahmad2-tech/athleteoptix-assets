@@ -10,7 +10,10 @@ var Q=new URLSearchParams(location.search),started=false;
 function form(){var b=r.querySelector('.fm'),id=b.dataset.form;if(!id||b.querySelector('iframe'))return;
 var q=new URLSearchParams({product_name:'Velo Kato',product_sku:'OO9501',product_number:'05',selected_color:'Clear Frame / Rose Pink Lens',page_language:'Persian',lead_page_source:'Persian Product Landing Page',phone:'+98',source_url:location.origin+location.pathname}),u=[];
 Q.forEach(function(v,n){if(/^utm_[a-z]+$/.test(n)){q.set(n,v);u.push(n+'='+v)}});if(u.length)q.set('utm_parameters',u.join(' & '));
-var f=d.createElement('iframe');f.id='inline-'+id;f.title='فرم درخواست خرید Velo Kato';f.src='https://api.leadconnectorhq.com/widget/form/'+id+'?'+q.toString();b.appendChild(f)}
+var f=d.createElement('iframe');f.id='inline-'+id;f.title='فرم درخواست خرید Velo Kato';f.src='https://api.leadconnectorhq.com/widget/form/'+id+'?'+q.toString();b.appendChild(f);
+/* The form host refuses some countries. The form reports when it has opened; without that report, say so instead of showing an empty box. */
+var ok=false;function m(e){if(e.source===f.contentWindow&&e.origin==='https://api.leadconnectorhq.com'){ok=true;removeEventListener('message',m);var x=b.querySelector('.nf');if(x){x.remove();f.hidden=false}}}addEventListener('message',m);
+setTimeout(function(){if(ok||b.querySelector('.nf'))return;f.hidden=true;b.insertAdjacentHTML('beforeend','<div class="nf" role="status"><b>فرم روی این اینترنت باز نشد</b><p>ممکن است اتصال ضعیف باشد یا سرویس فرم از این شبکه در دسترس نباشد.</p><button type="button">دوباره تلاش کن</button></div>');b.querySelector('.nf button').onclick=function(){removeEventListener('message',m);b.textContent='';form()};ev('form_unavailable')},9000)}
 var g=r.querySelector('.gl'),th=$$('.th [data-i]'),dl=r.querySelector('dialog'),zv=dl.querySelector('.zv'),zi=zv.querySelector('img'),im=$$('.gz img'),n=0;
 function show(k){n=(k+im.length)%im.length;zi.src=im[n].currentSrc||im[n].src;zi.alt=im[n].alt;zv.classList.remove('big')}
 r.addEventListener('click',function(e){var a=e.target.closest('[data-cta]'),t=e.target.closest('[data-i]'),z=e.target.closest('[data-z]'),b=e.target.closest('[data-n]');
