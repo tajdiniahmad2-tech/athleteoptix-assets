@@ -1,0 +1,3 @@
+(function(){/* The form opens this page inside its frame: move it to the full window. */if(window.top!==window.self){try{window.top.location.href=location.href;return}catch(e){window.open(location.href,"_top");return}}
+var d=document,c="";try{c=sessionStorage.getItem("velo_form")||"";sessionStorage.removeItem("velo_form")}catch(e){}if(c){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"lead_submitted",product:"velo-kato"})}
+function alt(){d.querySelectorAll("link[rel=alternate][hreflang]").forEach(function(x){x.remove()})}alt();new MutationObserver(alt).observe(d.head,{childList:true})})();
